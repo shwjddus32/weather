@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        color: #222;
+        padding: 40px 20px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        overflow-x: hidden;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2f0e3 100%);
+      }
+
+      .app-container {
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      #location {
+        font-size: 2.2rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+      }
+      .search-box {
+        display: flex;
+        align-items: center;
+        border: 1px solid #639736;
+        border-radius: 30px;
+        padding: 5px 6px 5px 18px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+      }
+      input {
+        background: none;
+        border: none;
+        outline: none;
+        color: #0f172a;
+        font-size: 0.95rem;
+        font-weight: 600;
+        padding-right: 12px;
+      }
+      input::placeholder {
+        color: #94a3b8;
+      }
+
+      #searchBtn {
+        background-color: #639736;
+        color: white;
+        border: none;
+        border-radius: 50%;
+        width: 34px;
+        height: 34px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 12px rgba(99, 151, 54, 0.2);
+      }
+
+      /* 실시간 메인 날씨 써머리 카드 */
+      .main-weather-card {
+        background: rgba(255, 255, 255, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(30px);
+        border-radius: 28px;
+        padding: 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 10px 40px rgba(31, 38, 135, 0.03);
+      }
+      .main-info h1 {
+        font-size: 3.6rem;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1;
+      }
+      .main-info p {
+        font-size: 1.1rem;
+        color: #475569;
+        font-weight: 600;
+        margin-top: 8px;
+      }
+      .main-icon-box img {
+        width: 100px;
+        height: 100px;
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.06));
+      }
+
+      .section-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 6px;
+        padding-left: 4px;
+      }
+
+      ul {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        list-style: none;
+        overflow-x: auto;
+        padding: 4px 0 16px 0;
+      }
+      ul::-webkit-scrollbar {
+        height: 6px;
+      }
+      ul::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 10px;
+      }
+
+      li {
+        flex: 1;
+        min-width: 95px;
+        background: rgba(255, 255, 255, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(30px);
+        border-radius: 22px;
+        padding: 18px 10px;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.01);
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      li:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.75);
+        border-color: rgba(99, 151, 54, 0.3);
+        box-shadow: 0 15px 30px rgba(99, 151, 54, 0.08);
+      }
+      li p {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #64748b;
+        margin-bottom: 4px;
+      }
+      li img {
+        width: 48px;
+        height: 48px;
+        object-fit: contain;
+      }
+      li .temp {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin-top: 4px;
+      }
+
+      .chart-container {
+        height: 240px;
+        background: rgba(255, 255, 255, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(30px);
+        border-radius: 26px;
+        padding: 24px 20px 15px 20px;
+        box-shadow: 0 10px 40px rgba(31, 38, 135, 0.03);
+      }
+
+      @media (max-width: 768px) {
+        .header-container {
+          display: flex;
+          flex-direction: column;
+          gap: 1rem;
+        }
+      }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <div class="header-container">
+        <p id="location">위치 검색 중...</p>
+        <div class="search-box">
+          <input placeholder="도시 이름 입력 (예: Seoul)" id="searchInput" />
+          <button id="searchBtn">GO</button>
+        </div>
+      </div>
+
+      <div class="main-weather-card">
+        <div class="main-info">
+          <h1 id="mainCurrentTemp">--°</h1>
+          <p id="mainWeatherDesc">날씨 상태 정보 요약</p>
+        </div>
+        <div class="main-icon-box">
+          <img id="mainWeatherIcon" src="" alt="Main Icon" />
+        </div>
+      </div>
+
+      <div>
+        <p class="section-title">3시간별 예보</p>
+        <ul>
+          <li>
+            <p>-</p>
+            <img src="" alt="icon" />
+            <div class="temp">-</div>
+          </li>
+          <li>
+            <p>-</p>
+            <img src="" alt="icon" />
+            <div class="temp">-</div>
+          </li>
+          <li>
+            <p>-</p>
+            <img src="" alt="icon" />
+            <div class="temp">-</div>
+          </li>
+          <li>
+            <p>-</p>
+            <img src="" alt="icon" />
+            <div class="temp">-</div>
+          </li>
+          <li>
+            <p>-</p>
+            <img src="" alt="icon" />
+            <div class="temp">-</div>
+          </li>
+          <li>
+            <p>-</p>
+            <img src="" alt="icon" />
+            <div class="temp">-</div>
+          </li>
+          <li>
+            <p>-</p>
+            <img src="" alt="icon" />
+            <div class="temp">-</div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="chart-container">
+        <canvas id="weatherChart"></canvas>
+      </div>
+    </div>
+
+    <script src="js/custom.js"></script>
+  </body>
+</html>

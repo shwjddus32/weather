@@ -1,0 +1,138 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+ul {
+  list-style: none;
+}
+
+/* 2. 현재 위치 도시 이름 */
+#location {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 900px;
+  text-align: left;
+}
+
+/* 3. 검색창 입력란 (input) */
+input {
+  width: 100%;
+  max-width: 300px;
+  padding: 12px 18px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: #0f172a;
+  outline: none;
+  display: inline-block;
+  margin-bottom: 40px;
+  transition: all 0.2s ease;
+}
+input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+input::placeholder {
+  color: #94a3b8;
+}
+
+/* 4. 검색 버튼 (button) */
+button#searchBtn {
+  padding: 12px 24px;
+  background-color: #0f172a;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-block;
+  margin-left: 8px;
+  transition: background 0.2s;
+}
+button#searchBtn:hover {
+  background-color: #1e293b;
+}
+
+/* 5. 7개의 날씨 카드가 나열되는 리스트 (ul) */
+ul {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: space-between; /* 7개 카드가 화면에 꽉 차게 균등 분배 */
+  gap: 12px;
+  list-style: none;
+  margin-bottom: 40px;
+}
+
+/* 6. 개별 날씨 카드 (li) */
+ul li {
+  flex: 1; /* 모든 li가 완벽히 같은 크기를 가짐 */
+  background-color: #ffffff;
+  padding: 22px 10px;
+  border-radius: 16px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+ul li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
+}
+
+/* 날씨 카드 내부 - 시간 (p) */
+ul li p {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+/* 날씨 카드 내부 - 아이콘 (img) */
+ul li img {
+  width: 45px;
+  height: 45px;
+  margin-bottom: 8px;
+  filter: drop-shadow(
+    0 2px 4px rgba(0, 0, 0, 0.05)
+  ); /* 아이콘을 좀 더 선명하게 */
+}
+
+/* 날씨 카드 내부 - 온도 (div) */
+ul li .temp {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* 7. 하단 차트 영역 (canvas) */
+#weatherChart {
+  width: 100% !important;
+  max-width: 900px;
+  height: 240px !important; /* 스크립트와 겹치지 않게 높이 고정 */
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+  ul {
+    overflow-x: auto; /* 모바일에선 카드가 찌그러지지 않고 가로 스크롤 되게 변경 */
+    padding-bottom: 10px;
+    justify-content: flex-start;
+  }
+  ul li {
+    flex: 0 0 100px; /* 모바일에선 카드 하나당 가로 100px 고정 */
+  }
+}
